@@ -4,6 +4,7 @@
 import { ImageResponse } from "next/og";
 import type { MultiSportEvent, GamesStatus } from "./games";
 import { formatRange } from "./games";
+import { logoSvg } from "./logo";
 import { SPORT_LABELS, type SportKey } from "./sources";
 import type { Competitor, Match } from "./types";
 
@@ -88,6 +89,8 @@ export async function imageData(url?: string): Promise<string | undefined> {
 
 /* ---------- Shared frame ---------- */
 
+const LOGO_URI = `data:image/svg+xml;base64,${Buffer.from(logoSvg()).toString("base64")}`;
+
 const sportName = (s: SportKey) => SPORT_LABELS[s].label.toUpperCase();
 
 function Frame(props: { opts: PosterOpts; sport?: SportKey; kicker?: string; kickerColor?: string; children: React.ReactNode; bgImage?: string }) {
@@ -109,10 +112,8 @@ function Frame(props: { opts: PosterOpts; sport?: SportKey; kicker?: string; kic
       />
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 56, height: 56, borderRadius: 14, background: C.accent, color: C.bg, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Display", fontSize: 40 }}>S</div>
-          <div style={{ display: "flex", fontFamily: "Display", fontSize: 34, letterSpacing: 2 }}>SPORTSNEWSROOM</div>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOGO_URI} width={344} height={64} alt="SportsNewsRoom" />
         {props.sport && (
           <div style={{ display: "flex", padding: "10px 22px", borderRadius: 999, border: `2px solid ${C.line}`, background: "rgba(20,27,43,0.8)", fontSize: 24, letterSpacing: 2, color: C.muted }}>
             {sportName(props.sport)}
