@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { LocalTime } from "./LocalTime";
+import { signalRefresh } from "./Logo";
 
 const INTERVAL_MS = 15 * 60 * 1000;
 
@@ -41,6 +42,12 @@ export function RefreshTimer({ updatedAt }: { updatedAt: string }) {
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [router, updatedAt]);
+
+  // The ball in the header logo laps the mark while fresh scores load.
+  useEffect(() => {
+    signalRefresh(pending);
+    return () => signalRefresh(false);
+  }, [pending]);
 
   const mm = left === null ? "15" : String(Math.floor(left / 60000)).padStart(2, "0");
   const ss = left === null ? "00" : String(Math.floor((left % 60000) / 1000)).padStart(2, "0");

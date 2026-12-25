@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CategoryBar } from "@/components/CategoryBar";
+import { LogoMark, LogoWord } from "@/components/Logo";
 import { PosterProvider } from "@/components/PosterStudio";
 import { ToastProvider } from "@/components/Toast";
 import { SITE_NAME } from "@/lib/site";
@@ -11,9 +12,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <header className="masthead">
         <div className="wrap masthead__inner">
           <Link href="/" className="brand">
-            <span className="brand__mark">S</span>
+            <LogoMark />
             <span>
-              {SITE_NAME}
+              <LogoWord label={SITE_NAME} />
               <small>Global sports desk · every 15 min</small>
             </span>
           </Link>
